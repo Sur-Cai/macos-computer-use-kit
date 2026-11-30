@@ -1,6 +1,6 @@
 {
   "name": "pi-macos-computer-use",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "AX-first macOS computer use for pi: 16 native tools over the macos-cu CLI \u2014 accessibility snapshots with stable refs, background input that never moves your cursor, on-device OCR, verified actions and a safety policy.",
   "type": "module",
   "license": "MIT",

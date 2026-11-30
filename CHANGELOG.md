@@ -3,6 +3,19 @@
 All notable changes to this project. The CLI, the pi package, and the dsh bundle
 share a version number.
 
+## 0.3.3
+
+Metadata fix: the npm package descriptions are no longer cut off.
+
+- **Both npm descriptions now fit npm's 255-character limit.** npm truncates a
+  package `description` at 255 characters without warning at publish time, so
+  0.3.2 showed `dsh-macos-computer-use` ending in "semantic guards — 1" and
+  `pi-macos-computer-use` ending in "safety policy, and". Plugin catalogs then
+  copied the cut text. The descriptions are now 224 and 217 characters, with
+  the tool count (11 for dsh, 16 for pi) near the front.
+- No code changes. PyPI, the Claude Code plugin and both npm packages move to
+  0.3.3 together because they share one version number.
+
 ## 0.3.2
 
 Bug fix: a ref printed by the toolkit could not be passed back to it.

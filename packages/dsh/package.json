@@ -1,6 +1,6 @@
 {
   "name": "dsh-macos-computer-use",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "AX-first macOS computer use for DeepSeek Harness: 11 tools over the macos-cu CLI \u2014 accessibility snapshots with stable refs, background input, set-of-mark screenshots, on-device OCR, verified actions and optional Jev guards.",
   "type": "module",
   "main": "lib/index.js",
