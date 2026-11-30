@@ -131,6 +131,15 @@ Tokens come from the environment for the one command that needs them
 Never write them into the repository, and revoke any token that was pasted into
 a chat or a log.
 
+npm requires two-factor authentication to publish. Since 0.3.3 the account has
+2FA on (`auth-and-writes`), so after `npm login` each `npm publish` prints an
+`Authenticate your account at:` link and waits for approval in the browser. Run
+the two publishes in a terminal, one at a time. Without 2FA, or with a token
+that does not bypass it, npm answers `403 … Two-factor authentication … is
+required to publish packages`. For PyPI, keep a project-scoped token in the
+macOS keychain (`uvx keyring set https://upload.pypi.org/legacy/ __token__`) so
+twine finds it without the token passing through a chat.
+
 Then publish the artifacts and finish the release on GitHub:
 
 ```bash
@@ -149,7 +158,7 @@ than writing it twice:
 ```bash
 python3 - <<'PY'
 import re, pathlib
-v = "0.3.2"  # <- version
+v = "0.3.3"  # <- version
 text = pathlib.Path("CHANGELOG.md").read_text()
 m = re.search(rf"^## {re.escape(v)}\n(.*?)(?=^## )", text, re.S | re.M)
 pathlib.Path("/tmp/notes.md").write_text(f"## {v}\n{m.group(1)}".rstrip() + "\n")
@@ -166,10 +175,10 @@ commit, so the tag and the published artifacts are the same source.
 
 | Artifact | Published | Notes |
 | --- | --- | --- |
-| `macos-computer-use-kit` | PyPI `0.3.2` | `pip install macos-computer-use-kit` |
-| `pi-macos-computer-use` | npm `0.3.2` | listed on pi.dev/packages |
-| `dsh-macos-computer-use` | npm `0.3.2` | 11 tools; awesome-dsh-plugin PR #5753 |
-| Claude Code plugin | `0.3.2` | served from this repository |
+| `macos-computer-use-kit` | PyPI `0.3.3` | `pip install macos-computer-use-kit` |
+| `pi-macos-computer-use` | npm `0.3.3` | listed on pi.dev/packages |
+| `dsh-macos-computer-use` | npm `0.3.3` | 11 tools; awesome-dsh-plugin PR #5753 |
+| Claude Code plugin | `0.3.3` | served from this repository |
 
 Discoverability keywords are part of the release, not an edit: npm and PyPI
 metadata is immutable per version, so adding `jev` / `typesafe-ai` /
@@ -179,8 +188,8 @@ keywords — batch them with something else.
 npm cuts a package `description` at 255 characters, in the registry and on
 npmjs.com, without warning at publish time. 0.3.2 shipped both npm packages cut
 mid-word (`… semantic guards — 1`, `… safety policy, and`), and catalogs and
-scrapers copied the cut text. Keep both descriptions under 255 characters, with
-the tool count near the front.
+scrapers copied the cut text. 0.3.3 fixed both (224 and 217 characters). Keep
+them under 255 characters, with the tool count near the front.
 
 Known follow-ups: the awesome-dsh-plugin catalog PR is submitted ([#5753](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/5753)); the gate's age check self-clears when the repo crosses 1 day (2026-09-23T10:22Z) — no resubmit needed per their own message.
 
@@ -193,6 +202,4 @@ because keying the ref on a stable window identity instead of its title changes
 every ref and therefore needs its own version. Batch with it: the pi extension's
 tool schemas still describe a ref as "stable element ref from a snapshot (after
 '#')" — correct, but no longer necessary now that both spellings resolve, and npm
-metadata is immutable per version, so it rides along with the next release. So
-do the shortened `description` fields in `packages/dsh` and `packages/pi`, which
-are already in the source.
+metadata is immutable per version, so it rides along with that release.
