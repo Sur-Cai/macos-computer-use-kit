@@ -176,6 +176,12 @@ metadata is immutable per version, so adding `jev` / `typesafe-ai` /
 `system-one-models` required cutting 0.2.2. Keep that in mind when tweaking
 keywords — batch them with something else.
 
+npm cuts a package `description` at 255 characters, in the registry and on
+npmjs.com, without warning at publish time. 0.3.2 shipped both npm packages cut
+mid-word (`… semantic guards — 1`, `… safety policy, and`), and catalogs and
+scrapers copied the cut text. Keep both descriptions under 255 characters, with
+the tool count near the front.
+
 Known follow-ups: the awesome-dsh-plugin catalog PR is submitted ([#5753](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/5753)); the gate's age check self-clears when the repo crosses 1 day (2026-09-23T10:22Z) — no resubmit needed per their own message.
 
 A follow-up carried out of 0.3.2: a ref hashes the enclosing window's title, so
@@ -187,4 +193,6 @@ because keying the ref on a stable window identity instead of its title changes
 every ref and therefore needs its own version. Batch with it: the pi extension's
 tool schemas still describe a ref as "stable element ref from a snapshot (after
 '#')" — correct, but no longer necessary now that both spellings resolve, and npm
-metadata is immutable per version, so it rides along with the next release.
+metadata is immutable per version, so it rides along with the next release. So
+do the shortened `description` fields in `packages/dsh` and `packages/pi`, which
+are already in the source.
